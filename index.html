@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Infinite Love | Valentine 2026</title>
+    
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@200;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff2d55;
+            --secondary: #6a00f4;
+            --bg: #030303;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-glow: 0 0 15px rgba(255, 45, 85, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Custom cursor */
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+
+        /* Background 3D Canvas */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Overlay UI */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5vw;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            border-radius: 40px;
+            max-width: 800px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(100px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .day-label {
+            font-family: 'Syncopate', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .shayari {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.4;
+            color: #ffdce3;
+            margin-bottom: 1rem;
+            text-shadow: var(--text-glow);
+        }
+
+        .translation {
+            font-style: italic;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Elements */
+        .btn-valentine {
+            padding: 1.5rem 4rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: white;
+            border-radius: 100px;
+            font-family: 'Syncopate', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .btn-valentine:hover {
+            background: var(--primary);
+            box-shadow: 0 0 40px var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Hidden Surprise */
+        #final-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syncopate', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader" id="loader">INITIALIZING LOVE...</div>
+    <div id="cursor"></div>
+    <div class="progress-container"><div class="progress-bar" id="pb"></div></div>
+
+    <div id="canvas-container"></div>
+
+    <main class="content-wrapper">
+        <!-- Hero -->
+        <section>
+            <div class="glass-card" style="opacity:1; transform:none;">
+                <span class="day-label">The 2026 Experience</span>
+                <h2>7 Days of Us.</h2>
+                <p class="shayari">"Tumhari muskurahat meri subah ki dhoop hai,<br>Tumhare bina ye Valentine's week bas ek roop hai."</p>
+                <p style="margin-top: 20px; opacity: 0.5;">Scroll to start our journey...</p>
+            </div>
+        </section>
+
+        <!-- Rose Day -->
+        <section class="step">
+            <div class="glass-card">
+                <span class="day-label">Feb 7 | Rose Day</span>
+                <h2>Khilta Hua Pyaar</h2>
+                <p class="shayari">"Log gulab dete hain izhaar ke liye,<br>Humne toh khud ko hi chuna hai tumhare pyaar ke liye."</p>
+                <p class="translation">(People give roses to express love; I chose my entire existence for yours.)</p>
+            </div>
+        </section>
+
+        <!-- Propose Day -->
+        <section class="step">
+            <div class="glass-card">
+                <span class="day-label">Feb 8 | Propose Day</span>
+                <h2>Ek Vaada</h2>
+                <p class="shayari">"Humesha ke liye mera ban kar rahoge?<br>Zindagi bhar kya mere saath chaloge?"</p>
+                <p class="translation">(Will you stay mine forever? Will you walk this life with me?)</p>
+            </div>
+        </section>
+
+        <!-- Chocolate Day -->
+        <section class="step">
+            <div class="glass-card">
+                <span class="day-label">Feb 9 | Chocolate Day</span>
+                <h2>Meethi Baatein</h2>
+                <p class="shayari">"Zindagi ki mithaas tumse hai,<br>Chocolate se zyada nasha tumhare ehsaas mein hai."</p>
+            </div>
+        </section>
+
+        <!-- Promise Day -->
+        <section class="step">
+            <div class="glass-card">
+                <span class="day-label">Feb 11 | Promise Day</span>
+                <h2>Sath Nibhana</h2>
+                <p class="shayari">"Har mushkil mein haath thame rakhunga,<br>Main marte dam tak sirf tumhara hi rahunga."</p>
+            </div>
+        </section>
+
+        <!-- Valentine's Day -->
+        <section class="step">
+            <div class="glass-card">
+                <span class="day-label">Feb 14 | The Grand Finale</span>
+                <h2>My Everything.</h2>
+                <p class="shayari">"Tum meri manzil, mera rasta, mera sukoon ho...<br>Valentine toh ek din hai, tum mera poora junoon ho."</p>
+                <button class="btn-valentine" onclick="finalize()">CLICK FOR A SURPRISE</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="final-overlay">
+        <h1 style="font-family:'Syncopate'; font-size: 4rem; color: var(--primary);">I LOVE YOU</h1>
+        <p style="font-size: 1.5rem; margin-top: 2rem;">Today, tomorrow, and every 2026 second.</p>
+        <button class="btn-valentine" onclick="location.reload()">Replay Our Story</button>
+    </div>
+
+    <script>
+        // --- 1. PRELOADER ---
+        window.addEventListener('load', () => {
+            gsap.to("#loader", { opacity: 0, duration: 1, onComplete: () => {
+                document.getElementById('loader').style.display = 'none';
+            }});
+        });
+
+        // --- 2. CUSTOM CURSOR ---
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        // --- 3. THREE.JS BACKGROUND (The Love Nebula) ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const count = 5000;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+
+        for(let i = 0; i < count * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 15;
+            colors[i] = Math.random();
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 5;
+
+        // --- 4. ANIMATION & SCROLL ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Scroll Progress
+        gsap.to("#pb", {
+            width: "100%",
+            ease: "none",
+            scrollTrigger: { scrub: 0.3 }
+        });
+
+        // Rotate particles on scroll
+        gsap.to(particlesMesh.rotation, {
+            y: Math.PI * 2,
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 2
+            }
+        });
+
+        // Animate Cards
+        gsap.utils.toArray(".glass-card").forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    end: "top 40%",
+                    scrub: 1
+                }
+            });
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.x += 0.0005;
+            particlesMesh.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- 5. THE SURPRISE ---
+        function finalize() {
+            const overlay = document.getElementById('final-overlay');
+            overlay.style.display = 'flex';
+            gsap.from(overlay, { opacity: 0, duration: 1 });
+            
+            // Confetti Explosion
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
